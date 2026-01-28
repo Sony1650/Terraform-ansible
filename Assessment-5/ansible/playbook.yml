@@ -1,0 +1,10 @@
+- name: Configure web server and application
+  hosts: role_web
+  become: true
+  gather_facts: true
+
+  roles:
+    - hardening
+    - web
+    - db
+    - app

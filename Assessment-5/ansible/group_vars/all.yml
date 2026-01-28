@@ -1,0 +1,19 @@
+# Global variables for all hosts
+
+app_name: demo-app
+app_port: 8080
+app_root: /opt/app
+
+web_server: nginx
+
+db_engine: postgresql
+db_name: appdb
+db_user: appuser
+
+# Security
+fail2ban_enabled: true
+
+# AWS / Environment info (matches Terraform tags)
+aws_region: us-east-1
+project: assignment5
+environment: dev

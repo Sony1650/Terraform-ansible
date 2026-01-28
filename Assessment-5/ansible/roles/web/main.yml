@@ -1,0 +1,33 @@
+- name: Install web server
+  yum:
+    name: "{{ web_server }}"
+    state: present
+
+- name: Start and enable web service
+  service:
+    name: "{{ web_server }}"
+    state: started
+    enabled: true
+
+- name: Create web root directory
+  file:
+    path: /usr/share/nginx/html
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  when: web_server == "nginx"
+
+- name: Deploy sample index page
+  copy:
+    dest: /usr/share/nginx/html/index.html
+    content: |
+      <html>
+      <head><title>{{ app_name }}</title></head>
+      <body>
+        <h1>{{ app_name }} is running</h1>
+        <p>Deployed by Ansible on {{ inventory_hostname }}</p>
+        <p>Environment: {{ environment }}</p>
+      </body>
+      </html>
+  when: web_server == "nginx"

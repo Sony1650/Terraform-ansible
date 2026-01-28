@@ -1,0 +1,35 @@
+- name: Create application root directory
+  file:
+    path: "{{ app_root }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Deploy application file
+  copy:
+    dest: "{{ app_root }}/app.txt"
+    content: "Application {{ app_name }} deployed by Ansible on {{ inventory_hostname }}"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Create application config file
+  copy:
+    dest: "{{ app_root }}/config.yml"
+    content: |
+      app:
+        name: {{ app_name }}
+        port: {{ app_port }}
+        environment: {{ environment }}
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Ensure app port is open in firewall (if firewalld is running)
+  firewalld:
+    port: "{{ app_port }}/tcp"
+    permanent: true
+    state: enabled
+    immediate: true
+  when: ansible_facts.services['firewalld.service'] is defined

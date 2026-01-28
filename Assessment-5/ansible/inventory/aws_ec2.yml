@@ -1,0 +1,16 @@
+plugin: amazon.aws.aws_ec2
+
+regions:
+  - us-east-1
+
+filters:
+  tag:Project: assignment5
+
+keyed_groups:
+  - key: tags.Role
+    prefix: role
+  - key: tags.Env
+    prefix: env
+
+compose:
+  ansible_host: public_ip_address
